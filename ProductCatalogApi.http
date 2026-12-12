@@ -1,0 +1,43 @@
+@host = http://localhost:5080
+
+### List products (call twice - second response has X-Cache: HIT)
+GET {{host}}/api/products
+
+### Filter by category
+GET {{host}}/api/products?category=Electronics
+
+### Single product
+GET {{host}}/api/products/1
+
+### Create product
+POST {{host}}/api/products
+Content-Type: application/json
+
+{ "name": "Webcam HD", "category": "Electronics", "price": 2499.00, "stock": 20 }
+
+### Update product
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{ "name": "Wireless Mouse", "category": "Electronics", "price": 849.00, "stock": 50 }
+
+### Delete product
+DELETE {{host}}/api/products/9
+
+### Place an order (transaction across 3 tables)
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{ "customerName": "Aarav Sharma", "items": [ { "productId": 1, "quantity": 2 }, { "productId": 4, "quantity": 3 } ] }
+
+### Order that fails -> whole transaction rolls back (not enough stock for product 7)
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{ "customerName": "Test User", "items": [ { "productId": 1, "quantity": 1 }, { "productId": 7, "quantity": 999 } ] }
+
+### Get order
+GET {{host}}/api/orders/1
+
+### Inventory report (DataSet / disconnected)
+GET {{host}}/api/reports/inventory?threshold=10
